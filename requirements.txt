@@ -1,0 +1,9 @@
+pandas
+streamlit
+llama-index
+llama-index-llms-groq
+# The local embedding model uses the `transformers` library
+transformers
+# Used by LlamaIndex for local models
+torch
+llama-index-embeddings-huggingface
