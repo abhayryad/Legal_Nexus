@@ -1,5 +1,7 @@
 # ⚖️ Legal Nexus: CrPC, IPC, & Indian Constitution RAG Assistant
 
+This is my first RAG app.
+
 **Legal Nexus** is a Retrieval-Augmented Generation (RAG) application that allows users to query the complete text of the Indian Penal Code (IPC), Code of Criminal Procedure (CrPC), and the Indian Constitution (IC). It is powered by LlamaIndex for intelligent retrieval and the ultra-fast Groq API for near-instantaneous, legally-informed answers.
 
 The application is designed for efficient, cost-effective deployment, utilizing a local embedding model to minimize API costs and optimize retrieval speed.
