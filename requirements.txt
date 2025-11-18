@@ -7,3 +7,4 @@ transformers
 # Used by LlamaIndex for local models
 torch
 llama-index-embeddings-huggingface
+python-dotenv

@@ -1,0 +1,2 @@
+# For Windows PowerShell
+$env:GROQ_API_KEY=

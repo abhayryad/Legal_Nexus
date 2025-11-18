@@ -1,8 +1,13 @@
 import streamlit as st
 import os
+from dotenv import load_dotenv # <-- NEW: Import load_dotenv
 from llama_index.core import StorageContext, load_index_from_storage
 from llama_index.llms.groq import Groq
-from llama_index.core.embeddings import resolve_embed_model 
+from llama_index.core.embeddings import resolve_embed_model
+
+# --- LOAD ENVIRONMENT VARIABLES ---
+# This line loads variables from the .env file into os.environ
+load_dotenv() # <-- NEW: Call the function to load .env file
 
 # --- Configuration ---
 STORAGE_DIR = "storage"
@@ -20,8 +25,10 @@ st.title("👨‍⚖️ Groq-Powered Legal Assistant (CrPC, IPC, Constitution)")
 st.markdown(f"This assistant answers complex legal questions by combining multiple acts (read from your CSVs) using a **pre-built vector index** and the ultra-fast **Groq API ({GROQ_LLM_MODEL})**.")
 
 # Check for API Key
+# The key should now be in os.environ if the .env file was loaded successfully
 if "GROQ_API_KEY" not in os.environ:
-    st.error("GROQ_API_KEY environment variable not found. Please set it via Streamlit Secrets (for hosting) or in your local terminal.")
+    # If the key is not found, advise the user how to fix it
+    st.error("GROQ_API_KEY environment variable not found. Please ensure you have a **.env** file in the same directory containing GROQ_API_KEY=\"your_key\", or set it via Streamlit Secrets (for hosting).")
     st.stop()
 
 @st.cache_resource
@@ -49,8 +56,9 @@ def initialize_rag():
             )
             
             # 2. Setup LLM (Groq)
+            # The Groq class automatically looks for the GROQ_API_KEY in os.environ
             llm = Groq(model=GROQ_LLM_MODEL)
-            max_tokens = 1200
+            # max_tokens = 1200 # This line was in the original code but wasn't used; removing for brevity.
             
             # 3. Create Query Engine
             query_engine = index.as_query_engine(
